@@ -1,126 +1,106 @@
-  Octavia.create_and_delete_loadbalancers:
-    -
-      args: {}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+  - title: Octavia.create_and_delete_loadbalancers
+    scenario:
+      Octavia.create_and_delete_loadbalancers: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_delete_pools:
-    -
-      args:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_delete_pools
+    scenario:
+      Octavia.create_and_delete_pools:
         protocol: "HTTP"
         lb_algorithm: "ROUND_ROBIN"
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_list_loadbalancers:
-    -
-      args: {}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_list_loadbalancers
+    scenario:
+      Octavia.create_and_list_loadbalancers: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_list_pools:
-    -
-      args:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_list_pools
+    scenario:
+      Octavia.create_and_list_pools:
         protocol: "HTTP"
         lb_algorithm: "ROUND_ROBIN"
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_show_loadbalancers:
-    -
-      args: {}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_show_loadbalancers
+    scenario:
+      Octavia.create_and_show_loadbalancers: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_show_pools:
-    -
-      args:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_show_pools
+    scenario:
+      Octavia.create_and_show_pools:
         protocol: "HTTP"
         lb_algorithm: "ROUND_ROBIN"
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_stats_loadbalancers:
-    -
-      args: {}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_stats_loadbalancers
+    scenario:
+      Octavia.create_and_stats_loadbalancers: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_update_loadbalancers:
-    -
-      args: {}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_update_loadbalancers
+    scenario:
+      Octavia.create_and_update_loadbalancers: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
-  Octavia.create_and_update_pools:
-    -
-      args:
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
+
+  - title: Octavia.create_and_update_pools
+    scenario:
+      Octavia.create_and_update_pools:
         protocol: "HTTP"
         lb_algorithm: "ROUND_ROBIN"
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        roles:
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      roles:
         - load-balancer_member
-        network: {}
-        {% endcall %}
-      sla:
-        {{ no_failures_sla() }}
- 
+      network: {}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}

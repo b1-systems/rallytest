@@ -1,195 +1,160 @@
-  NovaKeypair.boot_and_delete_server_with_keypair:
-    -
-      args:
-        {{ vm_params(image_name, flavor_name) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova(keypairs=true) }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: NovaKeypair.boot_and_delete_server_with_keypair
+    scenario:
+      NovaKeypair.boot_and_delete_server_with_keypair:
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova(keypairs=true) }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaKeypair.create_and_delete_keypair:
-    -
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_nova(keypairs=true) }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=67*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: NovaKeypair.create_and_delete_keypair
+    scenario:
+      NovaKeypair.create_and_delete_keypair: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_nova(keypairs=true) }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=67*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaKeypair.create_and_list_keypairs:
-    -
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_nova(keypairs=true) }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=67*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: NovaKeypair.create_and_list_keypairs
+    scenario:
+      NovaKeypair.create_and_list_keypairs: {}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_nova(keypairs=true) }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=67*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.boot_and_bounce_server:
-    -
-      args:
+  - title: NovaServers.boot_and_bounce_server
+    scenario:
+      NovaServers.boot_and_bounce_server:
         actions:
-          -
-            hard_reboot: 1
-          -
-            soft_reboot: 1
-          -
-            stop_start: 1
-          -
-            rescue_unrescue: 1
-        {{ vm_params(image_name, flavor_name) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+          - hard_reboot: 1
+          - soft_reboot: 1
+          - stop_start: 1
+          - rescue_unrescue: 1
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.boot_and_delete_server:
-    -
-      args:
-        {{ vm_params(image_name, flavor_name) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: NovaServers.boot_and_delete_server
+    scenario:
+      NovaServers.boot_and_delete_server:
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.boot_and_list_server:
-    -
-      args:
+  - title: NovaServers.boot_and_list_server
+    scenario:
+      NovaServers.boot_and_list_server:
         detailed: true
-        {{ vm_params(image_name, flavor_name) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 10*controllers_amount), times=333*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 10*controllers_amount), times=333*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.boot_and_rebuild_server:
-    -
-      args:
-        {{ vm_params(flavor=flavor_name) }}
+  - title: NovaServers.boot_and_rebuild_server
+    scenario:
+      NovaServers.boot_and_rebuild_server:
+        {{ vm_params(flavor=flavor_name) | indent(8) }}
         from_image:
-          name: {{ image_name }}
+          name: {{ image_name | tojson }}
         to_image:
-          name: {{ image_name }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+          name: {{ image_name | tojson }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.boot_server_from_volume_and_delete:
-    -
-      args:
-        {{ vm_params(image_name, flavor_name) }}
+  - title: NovaServers.boot_server_from_volume_and_delete
+    scenario:
+      NovaServers.boot_server_from_volume_and_delete:
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
         volume_size: 5
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_volumes() }}
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_volumes() }}
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 3*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.pause_and_unpause_server:
-    -
-      args:
-        {{ vm_params(image_name, flavor_name) }}
+  - title: NovaServers.pause_and_unpause_server
+    scenario:
+      NovaServers.pause_and_unpause_server:
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
         force_delete: false
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  NovaServers.snapshot_server:
-    -
-      args:
-        {{ vm_params(image_name, flavor_name) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: 1
-          start_cidr: "100.1.0.0/25"
-        quotas:
-          {{ unlimited_neutron() }}
-          {{ unlimited_nova() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: NovaServers.snapshot_server
+    scenario:
+      NovaServers.snapshot_server:
+        {{ vm_params(image_name, flavor_name) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: 1
+        start_cidr: "100.1.0.0/25"
+      quotas:
+        {{ unlimited_neutron(service_list) }}
+        {{ unlimited_nova() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  Quotas.nova_update_and_delete:
-    -
-      args:
+  - title: Quotas.nova_update_and_delete
+    scenario:
+      Quotas.nova_update_and_delete:
         max_quota: 1024
-      context:
-        {{ user_context(tenants_amount, users_amount, use_existing_users) }}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts: {{ user_context(tenants_amount, users_amount, use_existing_users) }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}

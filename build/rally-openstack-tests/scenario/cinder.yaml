@@ -1,197 +1,160 @@
-  CinderVolumes.create_and_attach_volume:
-    -
-      args:
-        {{ vm_params(image_name,flavor_name,1) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: {{ network_amount }}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(30, 10*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: CinderVolumes.create_and_attach_volume
+    scenario:
+      CinderVolumes.create_and_attach_volume:
+        {{ vm_params(image_name, flavor_name, 1) | indent(8) }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: {{ network_amount }}
+      quotas:
+        {{ unlimited_volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(30, 10*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_delete_snapshot:
-    -
-      args:
+  - title: CinderVolumes.create_and_delete_snapshot
+    scenario:
+      CinderVolumes.create_and_delete_snapshot:
         force: false
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {{ volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(200, 67*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_volumes() }}
+      {{ volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(200, 67*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_delete_volume:
-    -
-      args:
-        size:
-          max: 1
-          min: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: {{ network_amount }}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
-    -
-      args:
-        {{ vm_params(image_name,none,1) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
-    -
-      args:
-        size: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: CinderVolumes.create_and_delete_volume
+    workloads:
+      - scenario:
+          CinderVolumes.create_and_delete_volume:
+            size:
+              max: 1
+              min: 1
+        contexts:
+          {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+          quotas:
+            {{ unlimited_volumes() }}
+        runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+        sla: {{ no_failures_sla() }}
+      - scenario:
+          CinderVolumes.create_and_delete_volume:
+            {{ vm_params(image_name, none, 1) | indent(12) }}
+        contexts:
+          {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+          network:
+            networks_per_tenant: {{ network_amount }}
+          quotas:
+            {{ unlimited_volumes() }}
+        runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+        sla: {{ no_failures_sla() }}
+      - scenario:
+          CinderVolumes.create_and_delete_volume:
+            size: 1
+        contexts:
+          {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+          quotas:
+            {{ unlimited_volumes() }}
+        runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+        sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_extend_volume:
-    -
-      args:
+  - title: CinderVolumes.create_and_extend_volume
+    scenario:
+      CinderVolumes.create_and_extend_volume:
         new_size: 2
         size: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_list_snapshots:
-    -
-      args:
+  - title: CinderVolumes.create_and_list_snapshots
+    scenario:
+      CinderVolumes.create_and_list_snapshots:
         detailed: true
         force: false
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {{ volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_volumes() }}
+      {{ volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_list_volume:
-    -
-      args:
-        detailed: true
-        {{ vm_params(image_name,none,1) }}
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: {{ network_amount }}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
-    -
-      args:
-        detailed: true
-        size: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(100, 33*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+  - title: CinderVolumes.create_and_list_volume
+    workloads:
+      - scenario:
+          CinderVolumes.create_and_list_volume:
+            detailed: true
+            {{ vm_params(image_name, none, 1) | indent(12) }}
+        contexts:
+          {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+          network:
+            networks_per_tenant: {{ network_amount }}
+          quotas:
+            {{ unlimited_volumes() }}
+        runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+        sla: {{ no_failures_sla() }}
+      - scenario:
+          CinderVolumes.create_and_list_volume:
+            detailed: true
+            size: 1
+        contexts:
+          {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+          quotas:
+            {{ unlimited_volumes() }}
+        runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(100, 33*controllers_amount), is_smoke=smoke) }}
+        sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_and_upload_volume_to_image:
-    -
-      args:
+  - title: CinderVolumes.create_and_upload_volume_to_image
+    scenario:
+      CinderVolumes.create_and_upload_volume_to_image:
         container_format: "bare"
         disk_format: "raw"
         do_delete: true
         force: false
         size: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(40, 13*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(40, 13*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_from_volume_and_delete_volume:
-    -
-      args:
+  - title: CinderVolumes.create_from_volume_and_delete_volume
+    scenario:
+      CinderVolumes.create_from_volume_and_delete_volume:
         size: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        quotas:
-          {{ unlimited_volumes() }}
-        {{ volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(200, 67*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      quotas:
+        {{ unlimited_volumes() }}
+      {{ volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(200, 67*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  CinderVolumes.create_nested_snapshots_and_attach_volume:
-    -
-      args:
-        {{ vm_params(image_name,flavor_name,none)}}
+  - title: CinderVolumes.create_nested_snapshots_and_attach_volume
+    scenario:
+      CinderVolumes.create_nested_snapshots_and_attach_volume:
+        {{ vm_params(image_name, flavor_name, none) | indent(8) }}
         nested_level: 1
         size:
           max: 1
           min: 1
-      context:
-        {% call user_context(tenants_amount, users_amount, use_existing_users) %}
-        network:
-          networks_per_tenant: {{ network_amount }}
-        quotas:
-          {{ unlimited_volumes() }}
-        {% endcall %}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(10, 3*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts:
+      {{ users_entry(tenants_amount, users_amount, use_existing_users) }}
+      network:
+        networks_per_tenant: {{ network_amount }}
+      quotas:
+        {{ unlimited_volumes() }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(10, 3*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
 
-  Quotas.cinder_update_and_delete:
-    -
-      args:
+  - title: Quotas.cinder_update_and_delete
+    scenario:
+      Quotas.cinder_update_and_delete:
         max_quota: 1024
-      context:
-        {{ user_context(tenants_amount, users_amount, use_existing_users) }}
-      runner:
-        {{ constant_runner(concurrency=min(50, 2*controllers_amount),times=min(200, 67*controllers_amount), is_smoke=smoke) }}
-      sla:
-        {{ no_failures_sla() }}
+    contexts: {{ user_context(tenants_amount, users_amount, use_existing_users) }}
+    runner: {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=min(200, 67*controllers_amount), is_smoke=smoke) }}
+    sla: {{ no_failures_sla() }}
