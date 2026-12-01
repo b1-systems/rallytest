@@ -1,33 +1,33 @@
 ---
   service_list:
       - authentication
-      # - nova
-      #- neutron
-      #- keystone
-      #- cinder
-      # - glance
+      - nova
+      - neutron
+      - keystone
+      - cinder
+      - glance
       #- designate
       #- octavia
   use_existing_users: false
   image_name: "^cirros"
-  flavor_name: "2C-1G-10G"
-  glance_image_location: "https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img"
+  flavor_name: "ABX-1V-1"
+  glance_image_location: "/images/cirros-0.6.3-x86_64-disk.img"
   smoke: true
   users_amount: 10
   tenants_amount: 10
   controllers_amount: 3
-  authentication_times_per_controller: 20000
-  compute_amount: 4
+  authentication_times_per_controller: 2000
+  compute_amount: 2
   storage_amount: 2
   network_amount: 2
   # Boot every server spawned by a scenario from a new volume instead of
   # the local disk. Scenarios that cannot do this (NeutronTrunks, snapshot,
   # rebuild, bounce) are replaced by placeholders and show up in the report
   # as skipped, together with the reason.
-  boot_from_volume: false
+  boot_from_volume: true
   # Size of the boot volume in GB (also used by
   # NovaServers.boot_server_from_volume_and_delete)
-  boot_volume_size: 10
+  boot_volume_size: 1
   # Optional: ID (UUID) of the image the boot volume is created from. Leave
   # it empty to use the image that image_name matches (recommended); the
   # plugin plugins/boot_from_volume.py fills it in automatically. Only set
@@ -36,4 +36,4 @@
   #   openstack image list
   #   openstack image show -f value -c id <image-name>
   # The ID differs per cloud and changes when the image is re-uploaded.
-  image_id: ""
+  image_id: "17e3cf6b-8881-4036-bc38-6f651867af9c"
