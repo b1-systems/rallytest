@@ -5,4 +5,7 @@ docker run --network host --rm -ti \
     -v $PWD/db/:/home/rally/.rally/ \
     -v $PWD/envfile:/home/rally/envfile \
     -v $PWD/task_arguments.yaml:/home/rally/task_arguments.yaml \
+    -v $PWD/build/rally-openstack-tests/task.yaml:/home/rally/task.yaml \
+    -v $PWD/build/rally-openstack-tests/scenario:/home/rally/scenario \
+    -v $PWD/build/rally-openstack-tests/macro:/home/rally/macro \
     rallytest task start task.yaml --task-args-file task_arguments.yaml
