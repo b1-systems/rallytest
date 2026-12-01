@@ -8,4 +8,5 @@ docker run --network host --rm -ti \
     -v $PWD/build/rally-openstack-tests/task.yaml:/home/rally/task.yaml \
     -v $PWD/build/rally-openstack-tests/scenario:/home/rally/scenario \
     -v $PWD/build/rally-openstack-tests/macro:/home/rally/macro \
+    -v $PWD/build/rally-openstack-tests/plugins:/opt/rally/plugins \
     -v $PWD/reports:/home/rally/reports/ rallytest $@

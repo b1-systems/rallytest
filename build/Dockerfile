@@ -21,6 +21,12 @@ RUN mkdir -p /etc/rally && \
     echo "[database]" > /etc/rally/rally.conf && \
     echo "connection=sqlite:////home/rally/.rally/rally.db" >> /etc/rally/rally.conf
 
+# Custom plugins (e.g. placeholders for skipped scenarios). Rally always
+# loads plugins from /opt/rally/plugins; start.sh and run.sh mount the
+# plugins from the repo over this directory.
+RUN mkdir -p /opt/rally/plugins && \
+    chown rally:rally /opt/rally/plugins
+
 USER rally
 ENV HOME /home/rally
 ENV PATH="$PATH:/home/rally/.local/bin"
@@ -38,6 +44,7 @@ WORKDIR /home/rally/source-openstack
 RUN pip install . --no-cache-dir
 
 COPY --chown=rally:rally rally-openstack-tests /home/rally/
+COPY --chown=rally:rally rally-openstack-tests/plugins /opt/rally/plugins/
 COPY --chown=rally:rally entrypoint.sh /home/rally/entrypoint.sh
 
 WORKDIR /home/rally/

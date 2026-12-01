@@ -20,3 +20,19 @@
   compute_amount: 4
   storage_amount: 2
   network_amount: 2
+  # Boot every server spawned by a scenario from a new volume instead of
+  # the local disk. Scenarios that cannot do this (NeutronTrunks, snapshot,
+  # rebuild, bounce) are replaced by placeholders and show up in the report
+  # as skipped, together with the reason.
+  boot_from_volume: false
+  # Size of the boot volume in GB (also used by
+  # NovaServers.boot_server_from_volume_and_delete)
+  boot_volume_size: 10
+  # ID (UUID) of the image the boot volume is created from. Required when
+  # boot_from_volume is true, because Rally cannot resolve the image name
+  # here. It must be the same image that image_name matches. Look it up
+  # with the credentials from the envfile:
+  #   openstack image list
+  #   openstack image show -f value -c id <image-name>
+  # The ID differs per cloud and changes when the image is re-uploaded.
+  image_id: ""

@@ -2,12 +2,14 @@
     -
       args:
         {{ vm_params(image_name, flavor_name) }}
+        {{ boot_volume("boot_server_kwargs") }}
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
         network:
           networks_per_tenant: 1
           start_cidr: "100.1.0.0/25"
         quotas:
+          {{ boot_volume_quotas() }}
           {{ unlimited_neutron() }}
           {{ unlimited_nova(keypairs=true) }}
         {% endcall %}
@@ -40,6 +42,9 @@
       sla:
         {{ no_failures_sla() }}
 
+{%- if boot_from_volume %}
+{{ skipped("NovaServers.boot_and_bounce_server", "the rescue_unrescue action on servers booted from a volume needs Nova API microversion 2.87 or newer") }}
+{%- else %}
   NovaServers.boot_and_bounce_server:
     -
       args:
@@ -66,17 +71,20 @@
         {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
       sla:
         {{ no_failures_sla() }}
+{%- endif %}
 
   NovaServers.boot_and_delete_server:
     -
       args:
         {{ vm_params(image_name, flavor_name) }}
+        {{ boot_volume() }}
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
         network:
           networks_per_tenant: 1
           start_cidr: "100.1.0.0/25"
         quotas:
+          {{ boot_volume_quotas() }}
           {{ unlimited_neutron() }}
           {{ unlimited_nova() }}
         {% endcall %}
@@ -90,12 +98,14 @@
       args:
         detailed: true
         {{ vm_params(image_name, flavor_name) }}
+        {{ boot_volume() }}
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
         network:
           networks_per_tenant: 1
           start_cidr: "100.1.0.0/25"
         quotas:
+          {{ boot_volume_quotas() }}
           {{ unlimited_neutron() }}
           {{ unlimited_nova() }}
         {% endcall %}
@@ -104,6 +114,9 @@
       sla:
         {{ no_failures_sla() }}
 
+{%- if boot_from_volume %}
+{{ skipped("NovaServers.boot_and_rebuild_server", "rebuilding servers booted from a volume needs Nova API microversion 2.93 or newer") }}
+{%- else %}
   NovaServers.boot_and_rebuild_server:
     -
       args:
@@ -125,12 +138,13 @@
         {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
       sla:
         {{ no_failures_sla() }}
+{%- endif %}
 
   NovaServers.boot_server_from_volume_and_delete:
     -
       args:
         {{ vm_params(image_name, flavor_name) }}
-        volume_size: 5
+        volume_size: {{ boot_volume_size }}
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
         network:
@@ -150,6 +164,7 @@
     -
       args:
         {{ vm_params(image_name, flavor_name) }}
+        {{ boot_volume() }}
         force_delete: false
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
@@ -157,6 +172,7 @@
           networks_per_tenant: 1
           start_cidr: "100.1.0.0/25"
         quotas:
+          {{ boot_volume_quotas() }}
           {{ unlimited_neutron() }}
           {{ unlimited_nova() }}
         {% endcall %}
@@ -165,6 +181,9 @@
       sla:
         {{ no_failures_sla() }}
 
+{%- if boot_from_volume %}
+{{ skipped("NovaServers.snapshot_server", "the second server would boot from the original image instead of the snapshot, so the test would not be meaningful") }}
+{%- else %}
   NovaServers.snapshot_server:
     -
       args:
@@ -182,6 +201,7 @@
         {{ constant_runner(concurrency=min(50, 2*controllers_amount), times=17*controllers_amount, is_smoke=smoke) }}
       sla:
         {{ no_failures_sla() }}
+{%- endif %}
 
   Quotas.nova_update_and_delete:
     -

@@ -275,6 +275,13 @@
       sla:
         {{ no_failures_sla() }}
 
+{%- if boot_from_volume %}
+{{ skipped("NeutronTrunks.boot_server_with_subports", "NeutronTrunks scenarios do not support booting servers from a volume") }}
+
+{{ skipped("NeutronTrunks.boot_server_and_add_subports", "NeutronTrunks scenarios do not support booting servers from a volume") }}
+
+{{ skipped("NeutronTrunks.boot_server_and_batch_add_subports", "NeutronTrunks scenarios do not support booting servers from a volume") }}
+{%- else %}
   NeutronTrunks.boot_server_with_subports:
     -
       args:
@@ -347,3 +354,4 @@
         {{ constant_runner(concurrency=2*controllers_amount, times=8*controllers_amount, is_smoke=smoke) }}
       sla:
         {{ no_failures_sla() }}
+{%- endif %}

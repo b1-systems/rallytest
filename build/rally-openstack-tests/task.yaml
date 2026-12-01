@@ -6,6 +6,13 @@
 {%- set smoke = smoke|default(true) %}
 {%- set controllers_amount = controllers_amount|default(1) %}
 {%- set authentication_times_per_controller = authentication_times_per_controller|default(20000) %}
+{%- set boot_from_volume = boot_from_volume|default(false) %}
+{%- set boot_volume_size = boot_volume_size|default(10) %}
+{%- set image_id = image_id|default("") %}
+{%- if boot_from_volume and not image_id %}
+{#- Jinja has no raise; looking up a missing key aborts rendering with this message #}
+{{- {}["boot_from_volume is true but image_id is empty - set image_id in task_arguments.yaml"].fail }}
+{%- endif %}
 {%- if smoke %}
 {%- set users_amount = 1 %}
 {%- set tenants_amount = 1 %}
@@ -16,6 +23,7 @@
 
 {%- from "macro/macro.yaml" import user_context, vm_params, unlimited_volumes, constant_runner, rps_runner, no_failures_sla -%}
 {%- from "macro/macro.yaml" import volumes, unlimited_nova, unlimited_neutron, glance_args with context -%}
+{%- from "macro/macro.yaml" import boot_volume, boot_volume_quotas, skipped with context -%}
 
 ---
 {% if "authentication" in service_list %}

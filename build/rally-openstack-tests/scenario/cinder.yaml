@@ -2,6 +2,7 @@
     -
       args:
         {{ vm_params(image_name,flavor_name,1) }}
+        {{ boot_volume("create_vm_params") }}
       context:
         {% call user_context(tenants_amount, users_amount, use_existing_users) %}
         network:
@@ -169,6 +170,7 @@
     -
       args:
         {{ vm_params(image_name,flavor_name,none)}}
+        {{ boot_volume("create_vm_params") }}
         nested_level: 1
         size:
           max: 1

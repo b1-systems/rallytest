@@ -94,3 +94,48 @@
         disk_format: {{ type }}
         image_location: {{ location }}
 {%- endmacro %}
+
+{#- Boot the server from a new volume created from image_id. Renders nothing
+    unless boot_from_volume is true. Without key the mapping is added to the
+    scenario args directly, with key it is nested below that argument (e.g.
+    boot_server_kwargs or create_vm_params). -#}
+{%- macro boot_volume(key=none) %}
+{%- if boot_from_volume %}
+{%- set bdm %}
+block_device_mapping_v2:
+  - boot_index: 0
+    source_type: image
+    destination_type: volume
+    uuid: {{ image_id }}
+    volume_size: {{ boot_volume_size }}
+    delete_on_termination: true
+{%- endset %}
+{%- if key is none %}
+{{ bdm|indent(8, true) }}
+{%- else %}
+        {{ key }}:
+{{ bdm|indent(10, true) }}
+{%- endif %}
+{%- endif %}
+{%- endmacro %}
+
+{#- Cinder quotas for the boot volumes, only when boot_from_volume is true -#}
+{%- macro boot_volume_quotas() %}
+{%- if boot_from_volume %}
+{{- unlimited_volumes() }}
+{%- endif %}
+{%- endmacro %}
+
+{#- Placeholder workload (plugins/skipped.py) that replaces a scenario which
+    cannot run, so it still shows up in the report together with a reason -#}
+{%- macro skipped(name, reason) %}
+  Skipped{{ name }}:
+    -
+      description: {{ ("SKIPPED: " ~ reason)|tojson }}
+      args:
+        reason: {{ (name ~ " was skipped: " ~ reason)|tojson }}
+      runner:
+        type: "constant"
+        concurrency: 1
+        times: 1
+{%- endmacro %}
