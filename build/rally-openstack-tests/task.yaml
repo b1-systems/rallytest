@@ -5,6 +5,7 @@
 {%- set service_list = service_list|default(["authentication", "cinder", "keystone", "nova", "glance", "neutron"]) %}
 {%- set smoke = smoke|default(true) %}
 {%- set controllers_amount = controllers_amount|default(1) %}
+{%- set authentication_times_per_controller = authentication_times_per_controller|default(20000) %}
 {%- if smoke %}
 {%- set users_amount = 1 %}
 {%- set tenants_amount = 1 %}

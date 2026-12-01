@@ -16,6 +16,7 @@
   users_amount: 10
   tenants_amount: 10
   controllers_amount: 3
+  authentication_times_per_controller: 20000
   compute_amount: 4
   storage_amount: 2
   network_amount: 2
