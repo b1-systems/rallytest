@@ -28,10 +28,11 @@
   # Size of the boot volume in GB (also used by
   # NovaServers.boot_server_from_volume_and_delete)
   boot_volume_size: 10
-  # ID (UUID) of the image the boot volume is created from. Required when
-  # boot_from_volume is true, because Rally cannot resolve the image name
-  # here. It must be the same image that image_name matches. Look it up
-  # with the credentials from the envfile:
+  # Optional: ID (UUID) of the image the boot volume is created from. Leave
+  # it empty to use the image that image_name matches (recommended); the
+  # plugin plugins/boot_from_volume.py fills it in automatically. Only set
+  # it to boot from a different image than image_name. Look it up with the
+  # credentials from the envfile:
   #   openstack image list
   #   openstack image show -f value -c id <image-name>
   # The ID differs per cloud and changes when the image is re-uploaded.

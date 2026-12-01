@@ -9,10 +9,6 @@
 {%- set boot_from_volume = boot_from_volume|default(false) %}
 {%- set boot_volume_size = boot_volume_size|default(10) %}
 {%- set image_id = image_id|default("") %}
-{%- if boot_from_volume and not image_id %}
-{#- Jinja has no raise; looking up a missing key aborts rendering with this message #}
-{{- {}["boot_from_volume is true but image_id is empty - set image_id in task_arguments.yaml"].fail }}
-{%- endif %}
 {%- if smoke %}
 {%- set users_amount = 1 %}
 {%- set tenants_amount = 1 %}
